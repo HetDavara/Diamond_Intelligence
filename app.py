@@ -19,7 +19,12 @@ st.set_page_config(
 # ==========================================
 
 st.markdown("""
+
 <style>
+
+/* ==============================
+   MAIN WEBSITE THEME
+============================== */
 
 .stApp {
     background: linear-gradient(135deg, #071321, #101D30);
@@ -38,6 +43,10 @@ h1, h2, h3 {
 p, label, span {
     color: #E5E7EB;
 }
+
+/* ==============================
+   DECORATIVE ELEMENTS
+============================== */
 
 .gold-line {
     height: 2px;
@@ -92,6 +101,10 @@ p, label, span {
     margin-bottom: 15px;
 }
 
+/* ==============================
+   BUTTON DESIGN
+============================== */
+
 div.stButton > button,
 div.stFormSubmitButton > button {
     background: linear-gradient(90deg, #A88745, #D9BD79);
@@ -109,6 +122,10 @@ div.stFormSubmitButton > button:hover {
     border: none;
 }
 
+/* ==============================
+   METRIC DESIGN
+============================== */
+
 [data-testid="stMetric"] {
     background-color: #172B40;
     border: 1px solid #34475D;
@@ -116,7 +133,10 @@ div.stFormSubmitButton > button:hover {
     border-radius: 10px;
 }
 
-/* Home page information box */
+/* ==============================
+   INFORMATION BOX
+============================== */
+
 div[data-testid="stAlert"] {
     background-color: #F1F5F9 !important;
 }
@@ -127,36 +147,32 @@ div[data-testid="stAlert"] div {
     color: #1E293B !important;
     font-weight: 500 !important;
 }
-/* Hide unnecessary Streamlit interface elements */
-#MainMenu {
-    visibility: hidden;
-}
 
-/* Keep header available for sidebar navigation */
+/* ==============================
+   STREAMLIT HEADER & SIDEBAR
+============================== */
+
+/* Keep the header available for navigation */
 header[data-testid="stHeader"] {
+    display: flex !important;
+    visibility: visible !important;
     background: transparent !important;
 }
 
-/* Keep sidebar toggle visible */
+/* Keep sidebar open/close controls visible */
+button[data-testid="stSidebarCollapseButton"],
 [data-testid="stSidebarCollapsedControl"] {
     display: flex !important;
     visibility: visible !important;
     opacity: 1 !important;
 }
 
-/* Hide unnecessary toolbar elements only */
-[data-testid="stToolbar"] {
-    visibility: hidden;
-}
-
-[data-testid="stToolbar"] {
-    display: none;
-}
-
+/* Hide unnecessary decoration only */
 [data-testid="stDecoration"] {
-    display: none;
+    display: none !important;
 }
 
+/* Hide footer and deploy button */
 footer {
     visibility: hidden;
 }
@@ -165,13 +181,20 @@ footer {
     display: none;
 }
 
-/* Reduce unnecessary top whitespace */
+/* ==============================
+   MAIN CONTENT SPACING
+============================== */
+
 .block-container {
     padding-top: 1.5rem !important;
     padding-bottom: 2rem !important;
     max-width: 1200px;
 }
-/* Responsive mobile design */
+
+/* ==============================
+   RESPONSIVE MOBILE DESIGN
+============================== */
+
 @media only screen and (max-width: 768px) {
 
     .block-container {
@@ -210,8 +233,18 @@ footer {
     [data-testid="stMetric"] {
         padding: 10px !important;
     }
+
+    /* Keep sidebar controls accessible on mobile */
+    button[data-testid="stSidebarCollapseButton"],
+    [data-testid="stSidebarCollapsedControl"] {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
 }
+
 </style>
+
 """, unsafe_allow_html=True)
 
 # ==========================================
