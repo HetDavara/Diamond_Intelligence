@@ -11,7 +11,7 @@ st.set_page_config(
     page_title="Diamond Intelligence",
     page_icon="💎",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="auto"
 )
 
 # ==========================================
@@ -127,7 +127,77 @@ div[data-testid="stAlert"] div {
     color: #1E293B !important;
     font-weight: 500 !important;
 }
+/* Hide unnecessary Streamlit interface elements */
+#MainMenu {
+    visibility: hidden;
+}
 
+header[data-testid="stHeader"] {
+    display: none;
+}
+
+[data-testid="stToolbar"] {
+    display: none;
+}
+
+[data-testid="stDecoration"] {
+    display: none;
+}
+
+footer {
+    visibility: hidden;
+}
+
+.stDeployButton {
+    display: none;
+}
+
+/* Reduce unnecessary top whitespace */
+.block-container {
+    padding-top: 1.5rem !important;
+    padding-bottom: 2rem !important;
+    max-width: 1200px;
+}
+/* Responsive mobile design */
+@media only screen and (max-width: 768px) {
+
+    .block-container {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        padding-top: 1rem !important;
+    }
+
+    .hero {
+        padding: 20px !important;
+        border-radius: 12px;
+    }
+
+    .hero-title {
+        font-size: 27px !important;
+    }
+
+    .hero-subtitle {
+        font-size: 14px !important;
+    }
+
+    .result-value {
+        font-size: 28px !important;
+    }
+
+    .section-card {
+        padding: 14px !important;
+    }
+
+    div.stButton > button,
+    div.stFormSubmitButton > button {
+        width: 100% !important;
+        min-height: 48px;
+    }
+
+    [data-testid="stMetric"] {
+        padding: 10px !important;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
 
