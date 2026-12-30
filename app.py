@@ -116,6 +116,18 @@ div.stFormSubmitButton > button:hover {
     border-radius: 10px;
 }
 
+/* Home page information box */
+div[data-testid="stAlert"] {
+    background-color: #F1F5F9 !important;
+}
+
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] div {
+    color: #1E293B !important;
+    font-weight: 500 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
