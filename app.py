@@ -132,8 +132,21 @@ div[data-testid="stAlert"] div {
     visibility: hidden;
 }
 
+/* Keep header available for sidebar navigation */
 header[data-testid="stHeader"] {
-    display: none;
+    background: transparent !important;
+}
+
+/* Keep sidebar toggle visible */
+[data-testid="stSidebarCollapsedControl"] {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* Hide unnecessary toolbar elements only */
+[data-testid="stToolbar"] {
+    visibility: hidden;
 }
 
 [data-testid="stToolbar"] {
